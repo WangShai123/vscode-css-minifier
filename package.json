@@ -1,0 +1,111 @@
+{
+  "name": "lightning-css",
+  "displayName": "LightningCSS",
+  "version": "1.0.0",
+  "description": "Transform and minify CSS with Lightning CSS on save or on demand.",
+  "publisher": "jealer",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:css"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --test test/minify.test.js",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "keywords": [
+    "css",
+    "minify",
+    "lightningcss"
+  ],
+  "author": "JEALER",
+  "license": "ISC",
+  "type": "commonjs",
+  "contributes": {
+    "commands": [
+      {
+        "command": "lightningcss.minify",
+        "category": "LightningCSS",
+        "title": "Minify CSS"
+      }
+    ],
+    "configuration": {
+      "title": "LightningCSS",
+      "properties": {
+        "LightningCSS.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Enable LightningCSS commands and compression on save."
+        },
+        "LightningCSS.enableAutoSave": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Compress CSS whenever a document is saved."
+        },
+        "LightningCSS.suffix": {
+          "type": "string",
+          "default": "min",
+          "scope": "resource",
+          "pattern": "^[a-zA-Z0-9_-]+(?:\\.[a-zA-Z0-9_-]+)*$",
+          "description": "Suffix inserted before .css in the output filename. Enter min to generate styles.min.css from styles.css."
+        },
+        "LightningCSS.config": {
+          "type": "object",
+          "scope": "resource",
+          "default": {
+            "minify": true,
+            "sourceMap": false,
+            "targets": {
+              "chrome": 94,
+              "firefox": 93,
+              "safari": 984064,
+              "edge": 94
+            }
+          },
+          "markdownDescription": "Options passed to [Lightning CSS transform](https://lightningcss.dev/docs.html). Use a Browserslist query or an object to specify browser targets.",
+          "properties": {
+            "minify": {
+              "type": "boolean"
+            },
+            "sourceMap": {
+              "type": "boolean"
+            },
+            "targets": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16777215
+                  },
+                  "description": "Minimum browser versions. For a version with minor or patch components, use major * 65536 + minor * 256 + patch."
+                },
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Browserslist query, such as >= 0.25%, not dead."
+                }
+              ]
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "browserslist": "^4.29.6",
+    "lightningcss": "^1.33.0"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1"
+  }
+}
