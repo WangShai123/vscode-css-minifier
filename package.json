@@ -1,7 +1,7 @@
 {
-  "name": "lightning-css",
-  "displayName": "LightningCSS",
-  "version": "1.0.1",
+  "name": "css-compressor",
+  "displayName": "CSS Compressor",
+  "version": "1.0.0",
   "description": "Transform and minify CSS with Lightning CSS on save or on demand.",
   "publisher": "jealer",
   "engines": {
@@ -25,39 +25,39 @@
   ],
   "author": "JEALER",
   "license": "ISC",
-  "icon": "public/lightning-css.png",
+  "icon": "public/icon.png",
   "type": "commonjs",
   "contributes": {
     "commands": [
       {
-        "command": "lightningcss.minify",
-        "category": "LightningCSS",
+        "command": "css-compressor.minify",
+        "category": "CSS Compressor",
         "title": "Minify CSS"
       }
     ],
     "configuration": {
-      "title": "LightningCSS",
+      "title": "CSS Compressor",
       "properties": {
-        "LightningCSS.enabled": {
+        "CSSCompressor.enabled": {
           "type": "boolean",
           "default": true,
           "scope": "resource",
-          "description": "Enable LightningCSS commands and compression on save."
+          "description": "Enable CSS Compressor commands and compression on save."
         },
-        "LightningCSS.enableAutoSave": {
+        "CSSCompressor.enableAutoSave": {
           "type": "boolean",
           "default": true,
           "scope": "resource",
           "description": "Compress CSS whenever a document is saved."
         },
-        "LightningCSS.suffix": {
+        "CSSCompressor.suffix": {
           "type": "string",
           "default": "min",
           "scope": "resource",
           "pattern": "^[a-zA-Z0-9_-]+(?:\\.[a-zA-Z0-9_-]+)*$",
           "description": "Suffix inserted before .css in the output filename. Enter min to generate styles.min.css from styles.css."
         },
-        "LightningCSS.config": {
+        "CSSCompressor.config": {
           "type": "object",
           "scope": "resource",
           "default": {

@@ -28,7 +28,7 @@ async function replaceContents(editor, contents) {
 
 async function run() {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'lightningcss-test-'));
-  const settings = vscode.workspace.getConfiguration('LightningCSS');
+  const settings = vscode.workspace.getConfiguration('CSSCompressor');
   const scope = vscode.ConfigurationTarget.Global;
   const changedSettings = ['enabled', 'enableAutoSave', 'suffix', 'config'];
   const originalValues = changedSettings.map((key) => settings.inspect(key)?.globalValue);
@@ -41,7 +41,7 @@ async function run() {
     const editor = await vscode.window.showTextDocument(document);
     assert.equal(document.languageId, 'css');
 
-    await vscode.commands.executeCommand('lightningcss.minify');
+    await vscode.commands.executeCommand('css-compressor.minify');
     await expectFile(output, /^\.box\{user-select:none;color:red\}$/);
 
     await replaceContents(editor, '.box { color: blue; }');
@@ -57,7 +57,7 @@ async function run() {
     const packed = path.join(directory, 'styles.packed.css');
     await assert.rejects(fs.access(packed), { code: 'ENOENT' });
 
-    await vscode.commands.executeCommand('lightningcss.minify');
+    await vscode.commands.executeCommand('css-compressor.minify');
     const packedContents = await expectFile(packed, /sourceMappingURL=styles\.packed\.css\.map/);
     assert.match(packedContents, /^\.box\{-webkit-user-select:none;user-select:none;color:green\}/);
     const map = JSON.parse(await fs.readFile(`${packed}.map`, 'utf8'));
@@ -65,7 +65,7 @@ async function run() {
 
     await settings.update('enabled', false, scope);
     await settings.update('suffix', 'disabled', scope);
-    await vscode.commands.executeCommand('lightningcss.minify');
+    await vscode.commands.executeCommand('css-compressor.minify');
     await assert.rejects(fs.access(path.join(directory, 'styles.disabled.css')), { code: 'ENOENT' });
   } finally {
     for (const [index, key] of changedSettings.entries()) {

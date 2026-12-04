@@ -6,7 +6,7 @@ const suffixPattern = /^[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*$/;
 
 function getOutputName(filename, suffix) {
   if (typeof suffix !== 'string' || !suffixPattern.test(suffix)) {
-    throw new Error('LightningCSS.suffix must contain letters, digits, hyphens, underscores, or dots between segments.');
+    throw new Error('CSSCompressor.suffix must contain letters, digits, hyphens, underscores, or dots between segments.');
   }
 
   const outputEnding = `.${suffix}.css`;
@@ -23,12 +23,12 @@ function normalizeTargets(targets) {
   }
 
   if (targets === null || typeof targets !== 'object' || Array.isArray(targets)) {
-    throw new Error('LightningCSS.config.targets must be an object or a Browserslist query.');
+    throw new Error('CSSCompressor.config.targets must be an object or a Browserslist query.');
   }
 
   return Object.fromEntries(Object.entries(targets).map(([browser, version]) => {
     if (!Number.isInteger(version) || version < 1 || version > 0xffffff) {
-      throw new Error(`Invalid LightningCSS target version for ${browser}: ${version}`);
+      throw new Error(`Invalid CSS Compressor target version for ${browser}: ${version}`);
     }
 
     return [browser, version <= 255 ? version << 16 : version];
@@ -52,7 +52,7 @@ function createTargetResolver() {
         }
         entry = { value: browserslistToTargets(browserslist(query, { path: __dirname })) };
       } catch (error) {
-        entry = { error: new Error(`Invalid LightningCSS.config.targets query: ${error.message}`) };
+        entry = { error: new Error(`Invalid CSSCompressor.config.targets query: ${error.message}`) };
       }
       cache.set(query, entry);
     }

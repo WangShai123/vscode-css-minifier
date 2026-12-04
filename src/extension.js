@@ -3,14 +3,14 @@ const vscode = require('vscode');
 const { compressCss, createTargetResolver, getOutputName } = require('./minify');
 
 function activate(context) {
-  const log = vscode.window.createOutputChannel('LightningCSS');
+  const log = vscode.window.createOutputChannel('CSS Compressor');
   const pendingWrites = new Map();
   const resolveTargets = createTargetResolver();
 
   function warmTargets() {
     const folders = vscode.workspace.workspaceFolders ?? [];
     for (const scope of [undefined, ...folders.map((folder) => folder.uri)]) {
-      const targets = vscode.workspace.getConfiguration('LightningCSS', scope).get('config.targets');
+      const targets = vscode.workspace.getConfiguration('CSSCompressor', scope).get('config.targets');
       if (typeof targets === 'string') {
         try {
           resolveTargets(targets);
@@ -27,16 +27,16 @@ function activate(context) {
     if (!document || document.isUntitled || !/\.css$/i.test(document.uri.path)
       || !vscode.workspace.fs.isWritableFileSystem(document.uri.scheme)) {
       if (!onSave) {
-        void vscode.window.showWarningMessage('LightningCSS: Open a CSS file in a writable folder.');
+        void vscode.window.showWarningMessage('CSS Compressor: Open a CSS file in a writable folder.');
       }
       return;
     }
 
     const { uri } = document;
-    const settings = vscode.workspace.getConfiguration('LightningCSS', uri);
+    const settings = vscode.workspace.getConfiguration('CSSCompressor', uri);
     if (!settings.get('enabled') || (onSave && !settings.get('enableAutoSave'))) {
       if (!onSave) {
-        void vscode.window.showInformationMessage('LightningCSS is disabled for this file.');
+        void vscode.window.showInformationMessage('CSS Compressor is disabled for this file.');
       }
       return;
     }
@@ -46,7 +46,7 @@ function activate(context) {
       outputName = getOutputName(path.posix.basename(uri.path), settings.get('suffix'));
       if (!outputName) {
         if (!onSave) {
-          void vscode.window.showInformationMessage('LightningCSS: Open the source CSS file to minify it.');
+          void vscode.window.showInformationMessage('CSS Compressor: Open the source CSS file to minify it.');
         }
         return;
       }
@@ -86,23 +86,23 @@ function activate(context) {
       }
 
       if (!onSave) {
-        vscode.window.setStatusBarMessage(`LightningCSS: Wrote ${outputName}`, 3000);
+        vscode.window.setStatusBarMessage(`CSS Compressor: Wrote ${outputName}`, 3000);
       }
     } catch (error) {
       log.appendLine(`${uri.fsPath}: ${error.message}`);
       if (!onSave) {
-        void vscode.window.showErrorMessage(`LightningCSS: ${error.message}`);
+        void vscode.window.showErrorMessage(`CSS Compressor: ${error.message}`);
       }
     }
   }
 
   context.subscriptions.push(
     log,
-    vscode.commands.registerCommand('lightningcss.minify', () =>
+    vscode.commands.registerCommand('css-compressor.minify', () =>
       minify(vscode.window.activeTextEditor?.document, false)),
     vscode.workspace.onDidSaveTextDocument((document) => void minify(document, true)),
     vscode.workspace.onDidChangeConfiguration((event) => {
-      if (event.affectsConfiguration('LightningCSS.config')) {
+      if (event.affectsConfiguration('CSSCompressor.config')) {
         warmTargets();
       }
     }),

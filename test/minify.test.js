@@ -4,7 +4,7 @@ const test = require('node:test');
 const { compressCss, createTargetResolver, getOutputName } = require('../src/minify');
 const { contributes } = require('../package.json');
 
-const defaults = contributes.configuration.properties['LightningCSS.config'].default;
+const defaults = contributes.configuration.properties['CSSCompressor.config'].default;
 const resolveTargets = createTargetResolver();
 const options = { ...defaults, targets: resolveTargets(defaults.targets) };
 const filename = path.resolve('fixtures/my #styles.css');
@@ -13,8 +13,8 @@ test('names sibling outputs and skips files with the same output suffix', () => 
   assert.equal(getOutputName('styles.css', 'min'), 'styles.min.css');
   assert.equal(getOutputName('styles.CSS', 'dist.min'), 'styles.dist.min.css');
   assert.equal(getOutputName('styles.MIN.CSS', 'min'), undefined);
-  assert.throws(() => getOutputName('styles.css', '../min'), /LightningCSS\.suffix/);
-  assert.throws(() => getOutputName('styles.css', ''), /LightningCSS\.suffix/);
+  assert.throws(() => getOutputName('styles.css', '../min'), /CSSCompressor\.suffix/);
+  assert.throws(() => getOutputName('styles.css', ''), /CSSCompressor\.suffix/);
 });
 
 test('minifies with the configured targets and supports major and packed versions', () => {
@@ -51,7 +51,7 @@ test('resolves a Browserslist query once and reuses its targets across transform
 });
 
 test('reports invalid or empty Browserslist queries', () => {
-  assert.throws(() => resolveTargets('chrome definitely-not-a-version'), /Invalid LightningCSS\.config\.targets query/);
+  assert.throws(() => resolveTargets('chrome definitely-not-a-version'), /Invalid CSSCompressor\.config\.targets query/);
   assert.throws(() => resolveTargets(' '), /The query is empty/);
 });
 
