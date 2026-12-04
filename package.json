@@ -1,7 +1,7 @@
 {
   "name": "lightning-css",
   "displayName": "LightningCSS",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Transform and minify CSS with Lightning CSS on save or on demand.",
   "publisher": "jealer",
   "engines": {
@@ -25,6 +25,7 @@
   ],
   "author": "JEALER",
   "license": "ISC",
+  "icon": "public/lightning-css.png",
   "type": "commonjs",
   "contributes": {
     "commands": [

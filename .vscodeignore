@@ -5,3 +5,4 @@ info.md
 package-lock.json
 test/**
 *.vsix
+.DS_Store
