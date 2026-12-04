@@ -1,6 +1,6 @@
 {
-  "name": "css-compressor",
-  "displayName": "CSS Compressor",
+  "name": "css-minifier",
+  "displayName": "CSS Minifier",
   "version": "1.0.0",
   "description": "Transform and minify CSS with Lightning CSS on save or on demand.",
   "publisher": "jealer",
@@ -30,34 +30,34 @@
   "contributes": {
     "commands": [
       {
-        "command": "css-compressor.minify",
-        "category": "CSS Compressor",
+        "command": "css-minifier.minify",
+        "category": "CSS Minifier",
         "title": "Minify CSS"
       }
     ],
     "configuration": {
-      "title": "CSS Compressor",
+      "title": "CSS Minifier",
       "properties": {
-        "CSSCompressor.enabled": {
+        "CSSMinifier.enabled": {
           "type": "boolean",
           "default": true,
           "scope": "resource",
-          "description": "Enable CSS Compressor commands and compression on save."
+          "description": "Enable CSS Minifier commands and compression on save."
         },
-        "CSSCompressor.enableAutoSave": {
+        "CSSMinifier.enableAutoSave": {
           "type": "boolean",
           "default": true,
           "scope": "resource",
           "description": "Compress CSS whenever a document is saved."
         },
-        "CSSCompressor.suffix": {
+        "CSSMinifier.suffix": {
           "type": "string",
           "default": "min",
           "scope": "resource",
           "pattern": "^[a-zA-Z0-9_-]+(?:\\.[a-zA-Z0-9_-]+)*$",
           "description": "Suffix inserted before .css in the output filename. Enter min to generate styles.min.css from styles.css."
         },
-        "CSSCompressor.config": {
+        "CSSMinifier.config": {
           "type": "object",
           "scope": "resource",
           "default": {

@@ -1,4 +1,4 @@
-# CSS Compressor
+# CSS Minifier
 
 Minify CSS in Visual Studio Code on save or on demand, with configurable browser targets and source maps.
 
@@ -6,9 +6,9 @@ Minify CSS in Visual Studio Code on save or on demand, with configurable browser
 
 ## Overview
 
-CSS Compressor is a Visual Studio Code extension powered by Lightning CSS. Save `styles.css` to generate `styles.min.css` in the same folder, or run **CSS Compressor: Minify CSS** from the Command Palette to minify the current file.
+CSS Minifier is a Visual Studio Code extension powered by Lightning CSS. Save `styles.css` to generate `styles.min.css` in the same folder, or run **CSS Minifier: Minify CSS** from the Command Palette to minify the current file.
 
-CSS Compressor 是一个基于 Lightning CSS 的 Visual Studio Code 扩展。保存 `styles.css` 时，扩展会在同一目录生成 `styles.min.css`。也可以在命令面板运行 **CSS Compressor: Minify CSS** 来压缩当前文件。
+CSS Minifier 是一个基于 Lightning CSS 的 Visual Studio Code 扩展。保存 `styles.css` 时，扩展会在同一目录生成 `styles.min.css`。也可以在命令面板运行 **CSS Minifier: Minify CSS** 来压缩当前文件。
 
 Customize the output filename suffix, generate source maps, and set browser compatibility using a browser version map or a Browserslist query such as `>= 0.25%, not dead`.
 
@@ -30,10 +30,10 @@ settings.json 默认配置:
 
 ```json
 {
-    "CSSCompressor.enabled": true,
-    "CSSCompressor.enableAutoSave": true,
-    "CSSCompressor.suffix": "min",
-    "CSSCompressor.config": {
+    "CSSMinifier.enabled": true,
+    "CSSMinifier.enableAutoSave": true,
+    "CSSMinifier.suffix": "min",
+    "CSSMinifier.config": {
         "minify": true,
         "sourceMap": false,
         "targets": {
