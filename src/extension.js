@@ -41,20 +41,20 @@ function activate(context) {
       return;
     }
 
-    let outputName;
     try {
-      outputName = getOutputName(path.posix.basename(uri.path), settings.get('suffix'));
+      const outputName = getOutputName(path.posix.basename(uri.path), settings.get('suffix'));
       if (!outputName) {
-        if (!onSave) {
-          void vscode.window.showInformationMessage('CSS Minifier: Open the source CSS file to minify it.');
-        }
+        return;
+      }
+
+      const directory = getOutputDirectory(uri, settings.get('folders'));
+      if (!directory) {
         return;
       }
 
       const source = document.getText();
       const options = settings.get('config');
       const targets = resolveTargets(options.targets);
-      const directory = vscode.Uri.joinPath(uri, '..');
       const outputUri = vscode.Uri.joinPath(directory, outputName);
       const key = outputUri.toString();
       const previous = pendingWrites.get(key);
@@ -62,12 +62,15 @@ function activate(context) {
       // Older saves must finish writing before a newer snapshot can replace their output.
       const write = (async () => {
         await previous?.catch(() => {});
-        const result = compressCss(uri.fsPath, source, outputName, { ...options, targets });
+        const result = compressCss(uri.fsPath, source, outputName, { ...options, targets }, directory.fsPath);
         for (const warning of result.warnings) {
           log.appendLine(`${uri.fsPath}: ${warning.message}`);
         }
 
         await checkOutput(outputUri);
+        if (directory.path !== path.posix.dirname(uri.path) || directory.authority !== uri.authority) {
+          await vscode.workspace.fs.createDirectory(directory);
+        }
         if (result.map) {
           const mapUri = vscode.Uri.joinPath(directory, result.mapName);
           await checkOutput(mapUri);
@@ -85,14 +88,10 @@ function activate(context) {
         }
       }
 
-      if (!onSave) {
-        vscode.window.setStatusBarMessage(`CSS Minifier: Wrote ${outputName}`, 3000);
-      }
+      vscode.window.setStatusBarMessage('CSS minified.', 3000);
     } catch (error) {
       log.appendLine(`${uri.fsPath}: ${error.message}`);
-      if (!onSave) {
-        void vscode.window.showErrorMessage(`CSS Minifier: ${error.message}`);
-      }
+      void vscode.window.showErrorMessage(`CSS Minifier: ${error.message}`);
     }
   }
 
@@ -108,6 +107,48 @@ function activate(context) {
     }),
     vscode.workspace.onDidChangeWorkspaceFolders(warmTargets),
   );
+}
+
+function getOutputDirectory(uri, folders) {
+  if (!Array.isArray(folders) || folders.some((mapping) =>
+    typeof mapping?.input !== 'string' || !mapping.input.trim()
+    || typeof mapping?.output !== 'string' || !mapping.output.trim())) {
+    throw new Error('CSSMinifier.folders must be an array of mappings with non-empty input and output paths.');
+  }
+  if (folders.length === 0) {
+    return vscode.Uri.joinPath(uri, '..');
+  }
+  if (folders.length > 1 && folders.some(({ input }) => input === '*')) {
+    throw new Error('CSSMinifier.folders requires a single mapping when input is "*".');
+  }
+
+  const workspace = vscode.workspace.getWorkspaceFolder(uri)?.uri;
+  if (!workspace) {
+    return undefined;
+  }
+
+  const isLocal = workspace.scheme === 'file';
+  const paths = isLocal ? path : path.posix;
+  const workspacePath = isLocal ? workspace.fsPath : workspace.path;
+  const sourcePath = isLocal ? uri.fsPath : uri.path;
+  const resolve = (folder) => paths.resolve(workspacePath, folder);
+  const asUri = (directory) => isLocal ? vscode.Uri.file(directory) : workspace.with({ path: directory });
+  if (folders[0].input === '*') {
+    return asUri(resolve(folders[0].output));
+  }
+
+  let match;
+  for (const { input, output } of folders) {
+    const relative = paths.relative(resolve(input), sourcePath);
+    if (!relative || relative === '..' || relative.startsWith(`..${paths.sep}`) || paths.isAbsolute(relative)) {
+      continue;
+    }
+    if (!match || relative.length < match.relative.length) {
+      match = { relative, output };
+    }
+  }
+
+  return match && asUri(paths.join(resolve(match.output), paths.dirname(match.relative)));
 }
 
 async function checkOutput(uri) {

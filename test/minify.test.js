@@ -90,3 +90,22 @@ test('keeps upstream sources relative to the CSS directory and forwards transfor
   assert.match(result.css.toString(), /\n  color: red;\n/);
   assert.deepEqual(JSON.parse(result.map).sources, ['my%20%23styles.css', '../src/theme.scss']);
 });
+
+test('rebases relative source map paths when output is written to another directory', () => {
+  const result = compressCss(filename, '.box { color: red; }', 'styles.min.css', {
+    ...options,
+    sourceMap: true,
+    inputSourceMap: JSON.stringify({
+      version: 3,
+      sources: ['theme.scss', 'https://example.test/base.scss'],
+      names: [],
+      mappings: 'AAAA',
+    }),
+  }, path.resolve('dist/nested'));
+
+  assert.deepEqual(JSON.parse(result.map).sources, [
+    '../../fixtures/my%20%23styles.css',
+    '../../fixtures/theme.scss',
+    'https://example.test/base.scss',
+  ]);
+});

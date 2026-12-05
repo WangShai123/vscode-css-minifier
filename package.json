@@ -1,7 +1,7 @@
 {
   "name": "css-minifier",
   "displayName": "CSS Minifier",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Transform and minify CSS with Lightning CSS on save or on demand.",
   "publisher": "jealer",
   "engines": {
@@ -32,7 +32,7 @@
       {
         "command": "css-minifier.minify",
         "category": "CSS Minifier",
-        "title": "Minify CSS"
+        "title": "Minify Active File"
       }
     ],
     "configuration": {
@@ -56,6 +56,28 @@
           "scope": "resource",
           "pattern": "^[a-zA-Z0-9_-]+(?:\\.[a-zA-Z0-9_-]+)*$",
           "description": "Suffix inserted before .css in the output filename. Enter min to generate styles.min.css from styles.css."
+        },
+        "CSSMinifier.folders": {
+          "type": "array",
+          "default": [],
+          "scope": "resource",
+          "markdownDescription": "Output folder mappings. Relative paths start at the workspace folder that contains the source. With an empty array, output stays next to the source. Use a single mapping with `input: \"*\"` to write all output directly into one folder.",
+          "items": {
+            "type": "object",
+            "required": ["input", "output"],
+            "properties": {
+              "input": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "Input directory, or * for all directories in the workspace."
+              },
+              "output": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "Output directory. Explicit input directories preserve their relative subdirectories."
+              }
+            }
+          }
         },
         "CSSMinifier.config": {
           "type": "object",
