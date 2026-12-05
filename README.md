@@ -45,10 +45,10 @@ Default Settings in `settings.json`:
 
 ```json
 {
-    "CSSMinifier.enabled": true,        // Enable extension
-    "CSSMinifier.enableAutoSave": true, // Process files on save or only command trigger
-    "CSSMinifier.suffix": "min",        // Insert suffix before original extension
-    "CSSMinifier.config": {             // Custom lightning CSS configuration
+    "CSSMinifier.enabled": true,            // Enable extension
+    "CSSMinifier.enableAutoSave": true,     // Process files on save or only command trigger
+    "CSSMinifier.suffix": "min",            // Insert suffix before original extension
+    "CSSMinifier.config": {                 // Custom lightning CSS configuration
         "minify": true,
         "sourceMap": false,
         "targets": {
@@ -58,7 +58,7 @@ Default Settings in `settings.json`:
             "edge": 94
         }
     },
-    "CSSMinifier.folders": [],          // Custom input and output folders
+    "CSSMinifier.folders": [],              // Custom input and output folders
 }
 ```
 
