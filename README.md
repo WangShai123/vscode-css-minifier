@@ -71,7 +71,7 @@ Default settings based on **Baseline 2021**.
 
 Use `major * 65536 + minor * 256 + patch` to encode browser versions with minor or patch components. A major version such as `96` also works as shorthand for `96.0.0`.
 
-```json
+```jsonc
 "targets": {
     "chrome": 6291456,  // Chrome 96.0.0
     "edge": 6291456,    // Edge 96.0.0
