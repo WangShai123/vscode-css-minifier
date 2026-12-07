@@ -6,7 +6,7 @@ Minify CSS files and generate separate output files. Such as `app.css` -> `app.m
 
 ## Supported File Types
 
-- `.css`
+- `.css` including native CSS nesting（包括原生 CSS 嵌套语法）.
 
 ## Example
 
@@ -30,8 +30,8 @@ output result:
 
 ## Input and Output Files
 
-- Default output path is the same as the input path. 默认在源码文件旁，生成独立的输出文件。
-- Custom input and output folders can be configured in settings.json. 可配置自定义输入和输出的文件夹集。
+- Default output path is the same as the input path. （默认在源码文件旁，生成独立的输出文件。）
+- Custom input and output folders can be configured in settings.json. （可配置自定义输入和输出的文件夹集。）
 
 ## Usage
 
@@ -43,46 +43,53 @@ output result:
 
 Default Settings in `settings.json`:
 
-```json
+```jsonc
 {
-    "CSSMinifier.enabled": true,            // Enable extension
-    "CSSMinifier.enableAutoSave": true,     // Process files on save or only command trigger
-    "CSSMinifier.suffix": "min",            // Insert suffix before original extension
-    "CSSMinifier.config": {                 // Custom lightning CSS configuration
+    "CSSMinifier.enabled": true,        // Enable extension
+    "CSSMinifier.enableAutoSave": true, // Process files on save or only command trigger
+    "CSSMinifier.suffix": "min",        // Insert suffix before .css
+    "CSSMinifier.config": {             // Custom lightning CSS configuration
         "minify": true,
         "sourceMap": false,
-        "targets": {
-            "chrome": 94,
-            "firefox": 93,
-            "safari": 984064,
-            "edge": 94
+        "targets": {                    // Default Baseline 2021
+            "chrome": 6291456,
+            "edge": 6291456,
+            "firefox": 6225920,
+            "safari": 983552
         }
     },
-    "CSSMinifier.folders": [],              // Custom input and output folders
+    "CSSMinifier.folders": [            // Custom input and output folders
+    ]
 }
 ```
 
 ### Targets Config
 
-#### 1. Browserslist Query Configuration
+Default settings based on **Baseline 2021**.
 
-```json
-"targets": ">= 0.25%, not dead"
-```
+#### 1. Object Configuration (Default)
 
-```json
-"targets": "chrome >= 94, firefox >= 93, safari >= 15.4, edge >= 94"
-```
-
-#### 2. Object Configuration
+Use `major * 65536 + minor * 256 + patch` to encode browser versions with minor or patch components. A major version such as `96` also works as shorthand for `96.0.0`.
 
 ```json
 "targets": {
-    "chrome": 94,
-    "firefox": 93,
-    "safari": 984064,
-    "edge": 94
+    "chrome": 6291456,  // Chrome 96.0.0
+    "edge": 6291456,    // Edge 96.0.0
+    "firefox": 6225920, // Firefox 95.0.0
+    "safari": 983552    // Safari 15.2
 }
+```
+
+#### 2. Browserslist Query Configuration
+
+```json
+"targets": "chrome >= 96, edge >= 96, firefox >= 95, safari >= 15.2"
+```
+
+or
+
+```json
+"targets": ">= 0.2%, not dead"
 ```
 
 ### Folder Config

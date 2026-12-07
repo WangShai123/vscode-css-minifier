@@ -1,9 +1,9 @@
 {
   "name": "css-minifier",
   "displayName": "CSS Minifier",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Transform and minify CSS with Lightning CSS on save or on demand.",
-  "publisher": "jealer",
+  "publisher": "JEALER",
   "engines": {
     "vscode": "^1.74.0"
   },
@@ -14,6 +14,13 @@
     "onLanguage:css"
   ],
   "main": "./src/extension.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WangShai123/vscode-css-minifier.git"
+  },
+  "bugs": {
+    "url": "https://github.com/WangShai123/vscode-css-minifier/issues"
+  },
   "scripts": {
     "test": "node --test test/minify.test.js",
     "package": "vsce package --allow-missing-repository"
@@ -86,10 +93,10 @@
             "minify": true,
             "sourceMap": false,
             "targets": {
-              "chrome": 94,
-              "firefox": 93,
-              "safari": 984064,
-              "edge": 94
+              "chrome": 6291456,
+              "edge": 6291456,
+              "firefox": 6225920,
+              "safari": 983552
             }
           },
           "markdownDescription": "Options passed to [Lightning CSS transform](https://lightningcss.dev/docs.html). Use a Browserslist query or an object to specify browser targets.",
@@ -114,7 +121,7 @@
                 {
                   "type": "string",
                   "minLength": 1,
-                  "description": "Browserslist query, such as >= 0.25%, not dead."
+                  "description": "Browserslist query, such as >= 0.2%, not dead."
                 }
               ]
             }

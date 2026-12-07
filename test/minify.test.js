@@ -31,13 +31,14 @@ test('minifies with the configured targets and supports major and packed version
   assert.equal(result.css.toString(), '.box{user-select:none;color:red}');
 });
 
-test('resolves a Browserslist query once and reuses its targets across transforms', () => {
-  const query = 'chrome >= 94, firefox >= 93, safari >= 15.4, edge >= 94';
+test('resolves the Baseline 2021 query to the default targets and caches it', () => {
+  const query = 'chrome >= 96, edge >= 96, firefox >= 95, safari >= 15.2';
   const targets = resolveTargets(query);
-  assert.deepEqual(targets, options.targets);
+  assert.deepEqual(targets, defaults.targets);
+  assert.deepEqual(options.targets, targets);
   assert.strictEqual(resolveTargets(` ${query} `), targets);
 
-  const marketShareQuery = '>= 0.25%, not dead';
+  const marketShareQuery = '>= 0.2%, not dead';
   const marketShareTargets = resolveTargets(marketShareQuery);
   assert.ok(marketShareTargets.chrome > 0);
   assert.notStrictEqual(marketShareTargets, targets);
